@@ -28,6 +28,8 @@ Not built yet (missing integration headers such as megadrive.h): core/megadrive.
 
 Protected baseline branch: v76-z80-baseline (do not force-push / rewrite).
 
+Foundation status (ready vs not-ready): docs/FOUNDATION_STATUS.md
+
 ## Standalone validation strings
 
 ALU_EXHAUSTIVE_OK
