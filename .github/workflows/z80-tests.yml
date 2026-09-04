@@ -5,12 +5,37 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 concurrency:
   group: z80-tests-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  z80-baseline-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fail if Z80 sources diverge from v76-z80-baseline
+        run: |
+          set -euo pipefail
+          git fetch origin v76-z80-baseline:refs/remotes/origin/v76-z80-baseline
+          echo "Comparing core/z80.cpp and core/z80.h against origin/v76-z80-baseline..."
+          echo "Baseline tip: $(git rev-parse origin/v76-z80-baseline)"
+          echo "HEAD tip:     $(git rev-parse HEAD)"
+          echo "--- hash-object (working tree) ---"
+          git hash-object core/z80.cpp core/z80.h
+          echo "--- hash-object (baseline) ---"
+          git rev-parse origin/v76-z80-baseline:core/z80.cpp
+          git rev-parse origin/v76-z80-baseline:core/z80.h
+          if ! git diff --exit-code origin/v76-z80-baseline -- core/z80.cpp core/z80.h; then
+            echo "::error::Z80 sources diverge from refs/heads/v76-z80-baseline (core/z80.cpp / core/z80.h). Do not modify these files."
+            exit 1
+          fi
+          echo "OK: core/z80.cpp and core/z80.h match origin/v76-z80-baseline"
+
   z80-standalone:
     runs-on: ubuntu-latest
     steps:
