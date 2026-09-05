@@ -18,6 +18,10 @@ Snapshot of what is present on `main` versus what is still missing. This is docu
 - Full Mega Drive stack: 68000, VDP, YM2612, PSG, buses, scheduler, frontend
 - A claim of a full application build or emulator feature completeness
 
+## Header provenance ANALYZE
+
+See [ANALYZE_MEGADRIVE_HEADERS.md](./ANALYZE_MEGADRIVE_HEADERS.md) (2026-09-05): **no verified in-repo provenance** for `megadrive.h` / `savestate.h`. Do not restore headers until a PLAN after that ANALYZE is accepted.
+
 ## Next step (ANALYZE only — no implementation)
 
 1. Establish **verified provenance** for `megadrive.h` and any integration headers required by `megadrive.cpp` / `cp_fast` / `daa_final` (archives are reference only; do not import blindly).
