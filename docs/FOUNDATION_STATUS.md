@@ -20,15 +20,18 @@ Snapshot of what is present on `main` versus what is still missing. This is docu
 
 ## Header provenance ANALYZE
 
-See [ANALYZE_MEGADRIVE_HEADERS.md](./ANALYZE_MEGADRIVE_HEADERS.md) (2026-09-05): **no verified in-repo provenance** for `megadrive.h` / `savestate.h`. Do not restore headers until a PLAN after that ANALYZE is accepted.
+See [ANALYZE_MEGADRIVE_HEADERS.md](./ANALYZE_MEGADRIVE_HEADERS.md) (2026-09-05): **COMPLETE**. Result: **no verified in-repo provenance** for `megadrive.h` / `savestate.h`. Do **not** restore or invent headers.
 
-## Next step (ANALYZE only — no implementation)
+## Next step (await PLAN — no implementation)
 
-1. Establish **verified provenance** for `megadrive.h` and any integration headers required by `megadrive.cpp` / `cp_fast` / `daa_final` (archives are reference only; do not import blindly).
+ANALYZE of megadrive/savestate headers is **COMPLETE** ([ANALYZE_MEGADRIVE_HEADERS.md](./ANALYZE_MEGADRIVE_HEADERS.md)). Until Juri accepts a follow-up **PLAN** and supplies **verified** header provenance:
+
+1. **Await PLAN acceptance** and verified header supply (`megadrive.h`, `savestate.h`, and any required subsystem sources) — do **not** implement header restore, invent APIs, or wire `cp_fast` / `daa_final`.
 2. Keep **`core/z80.cpp` and `core/z80.h` untouched** and identical to `v76-z80-baseline`.
-3. Do **not** restore headers, wire integration tests, or add emulator features until ANALYZE completes and is accepted.
+3. Continue shipping only the Z80-only CMake/ctest harness; leave `core/megadrive.cpp` as a documented orphan until PLAN lands.
 
 ## Governing docs
 
 - [MEGAEMU_ENGINEERING_PROTOCOL.md](../MEGAEMU_ENGINEERING_PROTOCOL.md)
 - [AGENTS.md](../AGENTS.md)
+- [ANALYZE_MEGADRIVE_HEADERS.md](./ANALYZE_MEGADRIVE_HEADERS.md)
